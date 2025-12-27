@@ -42,8 +42,8 @@ static uint8_t calc_voltage_data(uint16_t value, uint16_t maxv, uint16_t minv,
 }
 
 #ifndef LEGACY_I2C
-static i2c_master_bus_handle_t bus_handle;
-static i2c_master_dev_handle_t dev_handle;
+static i2c_master_bus_handle_t bus_handle = NULL;
+static i2c_master_dev_handle_t dev_handle = NULL;
 #else
 static i2c_port_t bus_handle;
 #endif
@@ -85,6 +85,9 @@ void m5_stack_core2_power_init(bool init_i2c) {
 #endif
     }
 #ifndef LEGACY_I2C
+    if(bus_handle==NULL) {
+        i2c_master_get_bus_handle(I2C_NUM_0,&bus_handle);
+    }
     if(dev_handle!=NULL) {
         return;
     }
